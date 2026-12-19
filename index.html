@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intercambio jochis 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --rojo: #d62839;
+      --rojo-osc: #a4161a;
+      --verde: #1b5e3a;
+      --verde-osc: #0f3d26;
+      --dorado: #f7c948;
+      --crema: #fff8ec;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Nunito", -apple-system, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      color: var(--crema);
+      background:
+        radial-gradient(circle at 20% 10%, rgba(247, 201, 72, 0.18), transparent 40%),
+        radial-gradient(circle at 85% 90%, rgba(214, 40, 57, 0.35), transparent 45%),
+        linear-gradient(160deg, var(--verde) 0%, var(--verde-osc) 100%);
+      background-attachment: fixed;
+      padding: 0 16px 50px;
+      overflow-x: hidden;
+    }
+
+    /* Luces de colores arriba */
+    .luces {
+      display: flex; justify-content: space-around; padding: 0 4px;
+      height: 44px; margin: 0 -16px 10px;
+      background: radial-gradient(ellipse at 50% -40%, transparent 60%, #2b2b2b 61%, #2b2b2b 63%, transparent 64%) repeat-x;
+      background-size: 70px 40px;
+    }
+    .luces span {
+      width: 12px; height: 20px; border-radius: 50%; margin-top: 16px;
+      animation: brillar 1.6s infinite alternate;
+    }
+    .luces span:nth-child(4n+1) { background: var(--rojo); color: var(--rojo); }
+    .luces span:nth-child(4n+2) { background: var(--dorado); color: var(--dorado); animation-delay: .4s; }
+    .luces span:nth-child(4n+3) { background: #4cc9f0; color: #4cc9f0; animation-delay: .8s; }
+    .luces span:nth-child(4n+4) { background: #80ed99; color: #80ed99; animation-delay: 1.2s; }
+    @keyframes brillar {
+      from { opacity: .35; box-shadow: none; }
+      to   { opacity: 1; box-shadow: 0 0 14px 3px currentColor; }
+    }
+
+    /* Nieve */
+    .copo {
+      position: fixed; top: -20px; color: #fff; pointer-events: none; z-index: 1;
+      animation: caer linear infinite; opacity: .85;
+    }
+    @keyframes caer {
+      to { transform: translateY(110vh) rotate(360deg); }
+    }
+
+    .container { position: relative; z-index: 2; max-width: 780px; margin: 0 auto; text-align: center; }
+    .badge {
+      display: inline-block; background: var(--rojo); color: #fff;
+      font-size: .78rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase;
+      padding: 7px 16px; border-radius: 99px; margin: 12px 0 10px;
+      border: 2px dashed rgba(255,255,255,.6);
+    }
+    h1 {
+      font-family: "Mountains of Christmas", cursive;
+      font-size: clamp(2.4rem, 8vw, 3.8rem); line-height: 1.05;
+      color: var(--dorado);
+      text-shadow: 0 3px 0 var(--rojo-osc), 0 6px 18px rgba(0,0,0,.4);
+      margin-bottom: 10px;
+    }
+    .arbolitos { font-size: 1.7rem; letter-spacing: 8px; margin-bottom: 8px; }
+    p.subtitle { color: #e9f5ec; font-size: 1rem; margin: 0 auto 28px; max-width: 460px; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 14px; }
+    .person-btn {
+      position: relative;
+      background: var(--crema); color: var(--verde-osc);
+      border: none; border-radius: 14px;
+      padding: 22px 10px 16px; font-size: 1rem; font-weight: 800; font-family: inherit;
+      cursor: pointer; transition: transform .2s ease, box-shadow .2s ease;
+      box-shadow: 0 6px 0 rgba(0,0,0,.25);
+      overflow: hidden;
+    }
+    /* Listón de regalo */
+    .person-btn::before {
+      content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 12px;
+      transform: translateX(-50%); background: var(--rojo); opacity: .15;
+    }
+    .person-btn::after {
+      content: "🎀"; position: absolute; top: -2px; left: 50%; transform: translateX(-50%);
+      font-size: 1.05rem;
+    }
+    .person-btn:nth-child(3n+2) { background: #ffe3e3; }
+    .person-btn:nth-child(3n+3) { background: #e3f7e8; }
+    .person-btn:hover { transform: translateY(-4px) rotate(-1deg); box-shadow: 0 10px 0 rgba(0,0,0,.25); }
+    .person-btn span { position: relative; z-index: 1; }
+
+    /* Modal */
+    .overlay {
+      position: fixed; inset: 0; background: rgba(8, 28, 17, 0.85);
+      display: none; justify-content: center; align-items: center; padding: 20px; z-index: 10;
+    }
+    .modal {
+      background: var(--crema); color: var(--verde-osc);
+      border-radius: 22px; padding: 34px 24px 24px; width: 100%; max-width: 370px; text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,.5);
+      border: 6px solid transparent;
+      background-image: linear-gradient(var(--crema), var(--crema)),
+        repeating-linear-gradient(45deg, var(--rojo) 0 12px, #fff 12px 24px);
+      background-origin: border-box; background-clip: padding-box, border-box;
+      animation: aparecer .25s ease-out;
+    }
+    @keyframes aparecer { from { transform: scale(.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .modal h2 { margin-bottom: 6px; font-size: 1.5rem; color: var(--rojo-osc); }
+    .modal p { color: #3d5a47; font-size: .95rem; margin-bottom: 18px; }
+    input[type="password"] {
+      width: 100%; padding: 12px; border-radius: 12px; border: 2px solid #c9d8cd;
+      background: #fff; color: var(--verde-osc); font-size: 1.5rem; text-align: center;
+      letter-spacing: 8px; margin-bottom: 14px; font-family: inherit;
+    }
+    input[type="password"]:focus { outline: none; border-color: var(--verde); }
+    .btn-primary {
+      width: 100%; background: var(--rojo); color: #fff; border: none; border-radius: 12px;
+      padding: 14px; font-size: 1.05rem; font-weight: 800; cursor: pointer; margin-bottom: 10px;
+      font-family: inherit; box-shadow: 0 4px 0 var(--rojo-osc);
+    }
+    .btn-primary:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--rojo-osc); }
+    .btn-close {
+      width: 100%; background: transparent; color: var(--verde); border: 2px solid #c9d8cd;
+      border-radius: 12px; padding: 10px; font-size: .95rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .result-box {
+      background: linear-gradient(160deg, var(--verde), var(--verde-osc));
+      border: 3px solid var(--dorado); border-radius: 16px;
+      padding: 22px 12px; margin-bottom: 16px; display: none; color: #fff;
+      animation: aparecer .35s ease-out;
+    }
+    .result-box small { color: var(--dorado); text-transform: uppercase; font-size: .78rem; letter-spacing: 1px; font-weight: 800; }
+    .result-box div { font-size: 2rem; font-weight: 800; margin-top: 6px; }
+    .result-box .regalo { font-size: 2.6rem; margin-top: 0; }
+    .error { color: var(--rojo); font-size: .9rem; font-weight: 700; margin-bottom: 12px; display: none; }
+    footer { margin-top: 34px; font-size: .85rem; color: rgba(255,255,255,.65); }
+  </style>
+</head>
+<body>
+  <div class="luces" id="luces"></div>
+
+  <div class="container">
+    <div class="badge">⭐ Navidad 2026 ⭐</div>
+    <h1>Intercambio jochis 2026</h1>
+    <div class="arbolitos">🎄🎁🎄</div>
+    <p class="subtitle">Toca tu nombre e ingresa tu NIP personal para descubrir a quién te tocó regalarle. ¡Shhh, es secreto! 🤫</p>
+    <div class="grid" id="grid"></div>
+    <footer>¡Feliz Navidad, familia! ❤️💚</footer>
+  </div>
+
+  <div class="overlay" id="overlay">
+    <div class="modal">
+      <h2 id="modalName">Nombre</h2>
+      <p id="modalPrompt">Ingresa tu NIP de 4 dígitos:</p>
+      <div id="inputSection">
+        <input type="password" id="nipInput" maxlength="4" inputmode="numeric" placeholder="••••">
+        <div class="error" id="errorMsg">NIP incorrecto. Intenta de nuevo. 🎅</div>
+        <button class="btn-primary" onclick="verificar()">🎁 Ver mi amigo secreto</button>
+      </div>
+      <div class="result-box" id="resultBox">
+        <div class="regalo">🎁</div>
+        <small>Te toca regalarle a:</small>
+        <div id="resultName"></div>
+      </div>
+      <button class="btn-close" onclick="cerrar()">Cerrar</button>
+    </div>
+  </div>
+
+  <script>
+    const participantes = [{"nombre": "Miguel", "r": "6xQ1Ql1CmGM="}, {"nombre": "Michelle", "r": "0K3fHogj6Wjn"}, {"nombre": "Elena", "r": "Ad4fb6vyoOkpnDk="}, {"nombre": "Jonathan", "r": "/8Ozeqlv/MI="}, {"nombre": "Rodrigo", "r": "u5J201ym+jAYYiG3Z3fxWb22+g=="}, {"nombre": "Jul", "r": "Cdod98NPjMGJtac="}, {"nombre": "Abue Elena", "r": "KczjLcX/figh"}, {"nombre": "Rosy", "r": "QCv2jtqkewpyt+e4mXkAJlpHNQ=="}, {"nombre": "Jessi", "r": "F7j64lu4"}, {"nombre": "Jorge primo", "r": "0HasvhLHxP4="}, {"nombre": "Jorge tío", "r": "HglBOjb+Oj5Vw3grAoYBCHvCpoI="}, {"nombre": "Norma tío Jorge", "r": "vb6g35UgerF9Ng=="}, {"nombre": "Bruno tío Jorge", "r": "Ocw+xoXZ1A=="}, {"nombre": "Miguel tío Jorge", "r": "G+9io9b71g=="}, {"nombre": "Lulú", "r": "5WXWkURDI5hzi1Bhfw=="}, {"nombre": "Arandu", "r": "LF9FJg3X2mI="}, {"nombre": "Jime", "r": "3rq4JimibT68UIWFeg=="}, {"nombre": "Erick", "r": "aOjt5TXA5g=="}, {"nombre": "Mateo", "r": "Yf/f9JU/C4E9JzEA4lk="}, {"nombre": "Juan", "r": "rGuldx5Ay2M="}];
+    let seleccionado = null;
+
+    // Luces
+    const luces = document.getElementById('luces');
+    for (let i = 0; i < 18; i++) luces.appendChild(document.createElement('span'));
+
+    // Nieve
+    const simbolos = ['❄', '❅', '❆', '•'];
+    for (let i = 0; i < 35; i++) {
+      const c = document.createElement('div');
+      c.className = 'copo';
+      c.textContent = simbolos[i % simbolos.length];
+      c.style.left = Math.random() * 100 + 'vw';
+      c.style.fontSize = (8 + Math.random() * 16) + 'px';
+      c.style.animationDuration = (7 + Math.random() * 10) + 's';
+      c.style.animationDelay = (-Math.random() * 15) + 's';
+      document.body.appendChild(c);
+    }
+
+    // Botones
+    const grid = document.getElementById('grid');
+    participantes.forEach((p, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'person-btn';
+      const s = document.createElement('span');
+      s.textContent = p.nombre;
+      btn.appendChild(s);
+      btn.onclick = () => abrir(idx);
+      grid.appendChild(btn);
+    });
+
+    function fnv1a(texto) {
+      let h = 0x811c9dc5;
+      for (const b of new TextEncoder().encode(texto)) {
+        h = Math.imul(h ^ b, 0x01000193) >>> 0;
+      }
+      return h || 1;
+    }
+
+    function descifrar(nombre, nip, r) {
+      let x = fnv1a(nombre + '|' + nip);
+      const bytes = Uint8Array.from(atob(r), c => c.charCodeAt(0));
+      for (let i = 0; i < bytes.length; i++) {
+        x ^= x << 13; x >>>= 0;
+        x ^= x >>> 17;
+        x ^= x << 5;  x >>>= 0;
+        bytes[i] ^= x & 0xff;
+      }
+      const texto = new TextDecoder().decode(bytes);
+      return texto.startsWith('OK:') ? texto.slice(3) : null;
+    }
+
+    function abrir(idx) {
+      seleccionado = participantes[idx];
+      document.getElementById('modalName').textContent = '¡Hola, ' + seleccionado.nombre + '!';
+      document.getElementById('modalPrompt').style.display = 'block';
+      document.getElementById('inputSection').style.display = 'block';
+      document.getElementById('resultBox').style.display = 'none';
+      document.getElementById('errorMsg').style.display = 'none';
+      document.getElementById('nipInput').value = '';
+      document.getElementById('overlay').style.display = 'flex';
+      document.getElementById('nipInput').focus();
+    }
+
+    function verificar() {
+      const nip = document.getElementById('nipInput').value.trim();
+      const receptor = descifrar(seleccionado.nombre, nip, seleccionado.r);
+      if (receptor) {
+        document.getElementById('resultName').textContent = receptor;
+        document.getElementById('inputSection').style.display = 'none';
+        document.getElementById('modalPrompt').style.display = 'none';
+        document.getElementById('resultBox').style.display = 'block';
+      } else {
+        document.getElementById('errorMsg').style.display = 'block';
+      }
+    }
+
+    function cerrar() {
+      document.getElementById('overlay').style.display = 'none';
+      document.getElementById('resultName').textContent = '';
+    }
+
+    document.getElementById('nipInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') verificar();
+    });
+    document.getElementById('overlay').addEventListener('click', e => {
+      if (e.target.id === 'overlay') cerrar();
+    });
+  </script>
+</body>
+</html>
